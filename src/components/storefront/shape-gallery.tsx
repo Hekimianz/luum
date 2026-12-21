@@ -4,6 +4,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { filament } from "@/features/catalog/materials";
+import { OrganicDot } from "./organic-dot";
+import { ContourLines } from "./illustrations";
 import folds from "./images/folds.webp";
 import rings from "./images/rings.webp";
 import spiral from "./images/spiral.webp";
@@ -46,28 +48,28 @@ export function ShapeGallery() {
       {studies.map(({ title, image, alt, color, note }) => {
         const tone = filament.colors.find(({ id }) => id === color);
         return (
-          <li key={title}>
+          <li key={title} data-reveal="rise">
             <Dialog.Root>
               <Dialog.Trigger className="group block w-full text-left" aria-label={`Ver detalle de ${title}`}>
-                <span className="relative block aspect-square overflow-hidden md:aspect-[5/6]">
+                <span className="study-photo relative block aspect-square overflow-hidden md:aspect-[5/6]">
                   <Image
                     src={image}
                     alt={`${alt} en tono ${tone?.name}`}
                     fill
                     sizes="(min-width: 768px) 29vw, 90vw"
                     placeholder="blur"
-                    className="object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+                    className="object-cover motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-out motion-safe:group-hover:scale-[1.035] motion-safe:group-focus-visible:scale-[1.035]"
                   />
-                  <span className="absolute right-4 bottom-4 grid size-11 place-items-center rounded-full bg-ivory group-hover:bg-forest group-hover:text-ivory motion-safe:transition-colors">
+                  <span className="organic-control absolute right-4 bottom-4 grid size-11 place-items-center bg-ivory group-hover:bg-forest group-hover:text-ivory group-focus-visible:bg-forest group-focus-visible:text-ivory motion-safe:transition-colors">
                     <svg aria-hidden width="18" height="18" stroke="currentColor" strokeWidth="1.4">
                       <path d="M1 9h16M9 1v16" />
                     </svg>
                   </span>
                 </span>
-                <span className="mt-3 flex items-center justify-between">
+                <span className="mt-4 flex items-center justify-between">
                   <span className="font-serif text-4xl tracking-tight">{title}</span>
                   <span className="flex items-center gap-2 text-sm">
-                    <span aria-hidden className="size-3 rounded-full" style={{ backgroundColor: tone?.swatch }} />
+                    <OrganicDot tone={tone} />
                     {tone?.name}
                   </span>
                 </span>
@@ -81,7 +83,7 @@ export function ShapeGallery() {
                       transition={{ duration: 0.2 }}
                       className="relative grid w-full max-w-lg items-center bg-ivory md:max-w-5xl md:grid-cols-[55%_1fr]"
                     >
-                      <Dialog.Close aria-label="Cerrar" className="absolute top-3 right-3 z-10 grid size-11 place-items-center rounded-full bg-ivory">
+                      <Dialog.Close aria-label="Cerrar" className="organic-control absolute top-3 right-3 z-10 grid size-11 place-items-center bg-ivory hover:bg-forest hover:text-ivory motion-safe:transition-colors">
                         <svg aria-hidden width="22" height="22" stroke="currentColor" strokeWidth="1.5">
                           <path d="M3 3l16 16M3 19 19 3" />
                         </svg>
@@ -92,8 +94,11 @@ export function ShapeGallery() {
                         sizes="(min-width: 768px) min(55vw, 564px), 100vw"
                         className="aspect-square w-full object-cover md:aspect-[4/5]"
                       />
-                      <div className="p-7 md:p-[4vw]">
-                        <p className="text-xs tracking-widest uppercase">Concepto en {tone?.name}</p>
+                      <ContourLines className="right-0 hidden w-[20%] lg:block" />
+                      <div className="p-7 md:p-[min(4vw,4rem)]">
+                        <p className="flex items-center gap-2.5 text-xs tracking-widest uppercase">
+                          <OrganicDot tone={tone} /> Concepto en {tone?.name}
+                        </p>
                         <Dialog.Title className="mt-3 font-serif text-5xl tracking-tight lg:text-7xl">{title}</Dialog.Title>
                         <Dialog.Description className="mt-4 leading-relaxed text-pretty">{note}</Dialog.Description>
                       </div>

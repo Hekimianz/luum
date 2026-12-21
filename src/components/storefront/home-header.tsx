@@ -2,6 +2,7 @@
 
 import { useRef, useState } from "react";
 import { BrandLogo } from "@/components/brand-logo";
+import { OrganicDot } from "./organic-dot";
 
 export function HomeHeader() {
   const [open, setOpen] = useState(false);
@@ -36,17 +37,19 @@ export function HomeHeader() {
       <nav
         id="secciones"
         aria-label="Principal"
-        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col bg-ivory px-[5vw] pb-5 text-sm font-medium underline-offset-6 md:static md:flex md:flex-row md:gap-[1.5vw] md:p-0 md:text-xs lg:gap-[2.4vw] lg:text-sm`}
+        className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-full flex-col overflow-y-auto bg-ivory px-[5vw] pb-6 font-serif text-3xl font-medium md:static md:flex md:flex-row md:gap-[1.5vw] md:overflow-visible md:p-0 md:font-sans md:text-xs lg:gap-[2.4vw] lg:text-sm`}
         onClick={() => setOpen(false)}
       >
-        <a className="py-3 hover:underline" href="#macetas">Macetas</a>
-        <a className="py-3 hover:underline" href="#colores">Colores</a>
-        <a className="py-3 hover:underline" href="#estudio">El estudio</a>
-        <a className="py-3 hover:underline" href="#nombre">El nombre</a>
+        <a href="#macetas">Macetas</a>
+        <a href="#colores">Colores</a>
+        <a href="#estudio">El estudio</a>
+        <a href="#nombre">El nombre</a>
       </nav>
       <BrandLogo className="w-[32vw] max-w-40 md:w-[15vw]" />
       <p className="flex items-center justify-self-end gap-2 text-[0.58rem] font-semibold tracking-widest uppercase md:text-[0.67rem] md:tracking-[0.16em]">
-        <span aria-hidden className="size-2 rounded-full bg-terracotta" />
+        <span aria-hidden className="launch-dot relative size-3 shrink-0 text-terracotta">
+          <OrganicDot />
+        </span>
         <span className="md:hidden">Pronto</span>
         <span className="hidden md:inline">Tienda próximamente</span>
       </p>

@@ -1,5 +1,159 @@
 @import "tailwindcss" source("../");
 
+@layer components {
+  #secciones a {
+    position: relative;
+    padding-block: 0.8rem;
+  }
+
+  @media (width < 48rem) {
+    #secciones {
+      /* End the menu just above the planters in the portrait cover. */
+      height: max(18.5rem, 85vw);
+      max-height: calc(100dvh - 4.25rem);
+      overscroll-behavior: contain;
+    }
+
+    #secciones a {
+      display: flex;
+      flex: 1 0 auto;
+      align-items: center;
+      border-top: 1px solid color-mix(in srgb, var(--color-forest) 18%, transparent);
+    }
+
+    #secciones a::after {
+      content: "";
+      position: absolute;
+      top: 42%;
+      right: 0.5rem;
+      width: 0.55rem;
+      height: 0.55rem;
+      border-right: 1px solid;
+      border-bottom: 1px solid;
+      transform: rotate(45deg);
+    }
+  }
+
+  @media (width >= 48rem) {
+    #secciones a::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0.35rem;
+      height: 0.28rem;
+      border-top: 2px solid var(--color-terracotta);
+      border-radius: 70% 55% 0 0;
+      transform: scaleX(0) rotate(-2deg);
+      transform-origin: left;
+    }
+
+    #secciones a:is(:hover, :focus-visible)::after {
+      transform: scaleX(1) rotate(-2deg);
+    }
+  }
+
+  .explore-link {
+    border-radius: 2rem 1.5rem 2.25rem 1.75rem / 1.7rem 2.25rem 1.8rem 2rem;
+  }
+
+  .explore-link:hover {
+    background-color: color-mix(in srgb, var(--color-forest) 82%, black);
+  }
+
+  .organic-control {
+    border-radius: 55% 45% 52% 48% / 58% 54% 46% 42%;
+  }
+
+  .study-photo {
+    border-radius: 48% 52% 0 0 / 32% 38% 0 0;
+  }
+
+  #macetas li:nth-child(2) .study-photo {
+    border-radius: 55% 45% 0 0 / 41% 30% 0 0;
+  }
+
+  #macetas li:nth-child(3) .study-photo {
+    border-radius: 42% 58% 0 0 / 35% 31% 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #secciones a::after {
+    transition: transform 280ms ease-out;
+  }
+
+  .launch-dot {
+    animation: launch-pulse 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+  }
+
+  .launch-dot::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 58% 42% 54% 46% / 56% 54% 46% 44%;
+    background: currentColor;
+    animation: inherit;
+    animation-name: launch-halo;
+  }
+
+  @keyframes launch-pulse {
+    0%, 100% {
+      transform: scale(0.82);
+    }
+    50% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes launch-halo {
+    0%, 100% {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    50% {
+      opacity: 0.26;
+      transform: scale(1);
+    }
+  }
+
+  .home-intro,
+  .home-enter[data-reveal="rise"] {
+    animation: home-rise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+
+  .home-enter[data-reveal="image"] {
+    animation: home-image 850ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .home-enter[data-reveal]:focus-within {
+    animation: none;
+  }
+
+  @media (min-width: 48rem) {
+    #macetas li.home-enter:nth-child(2),
+    #colores .home-enter:nth-child(2) {
+      animation-delay: 70ms;
+    }
+
+    #macetas li.home-enter:nth-child(3) {
+      animation-delay: 140ms;
+    }
+  }
+
+  @keyframes home-rise {
+    from {
+      opacity: 0.15;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes home-image {
+    from {
+      opacity: 0.55;
+      transform: scale(1.045);
+    }
+  }
+}
+
 @theme {
   --color-forest: #35483d;
   --color-ivory: #f2efe6;

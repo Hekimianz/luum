@@ -14,6 +14,14 @@ Portrait 4:5 full bleed editorial botanical photograph for an independent Mexico
 
 The owner-approved names and estimated swatches in `src/features/catalog/materials.ts` follow AGENTS.md. IMG_3507.jpeg through IMG_3510.jpeg were absent from the supplied folder. Keep them in `docs/design/references/` when available and check the swatches against neutral-lit prints before launch.
 
+## Name story
+
+The built-in image generation tool created `src/components/storefront/images/roots.webp` as an editorial illustration of the name's meaning. It depicts no specific location. The original was inspected at full resolution and encoded as WebP using Sharp at quality 91.
+
+### Generation prompt
+
+Use case: photorealistic-natural. Create one high-end fine art editorial photograph, square composition, for an independent Mexican design studio, the subject is EARTH AND ROOTS. A close, intimate ground-level detail of a mature Mexican fig tree on a gently sloping bank of warm earthy umber soil. The pale warm grey-brown sculptural buttress roots emerge from the bottom of a single tree trunk in the upper right third, sweep in elegant, sinuous, branching curves over and into the earth toward the lower left foreground. They merge naturally into the earth, gently ridged smooth bark, real delicate lichen and scuffs, exquisite earthy tones and grains of soil. Light from the left filters between branches overhead, broad pools of morning sunlight catching the ridges, rich deep shadows defining the sculptural interlocking shapes. Traces of olive green out-of-focus foliage in just the distant upper left edge. Restrained, timeless, striking abstract composition with a strong focal point in the center. A quiet sense of scale. Beautiful tactile analog medium format photography of the natural world, neutral palette, shot with a 65mm lens, realistic depth of field, organic imperfections. Entire frame filled with real tree base, roots and warm dark earth, tightly framed, no sky, no wide landscape, no humans, no buildings, no props, no typography, no logo. Avoid jungle clutter, dense tangles of roots, fantasy, CGI, oversaturation, sepia filters, dramatic haze.
+
 ## Homepage studies
 
 The built-in image generation tool created six editorial concepts, inspected at full size and encoded as WebP using Sharp at quality 91. The responsive cover uses `hero.webp` and `mobile.webp`. The three studies use descriptive working titles. They have no SKUs, pricing or associated inventory. The close-up illustrates layer texture. All images, geometry and color interpretations are provisional. Verify against printed prototypes and replace with approved photography before selling. The original agave is no longer displayed.

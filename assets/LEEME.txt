@@ -1,0 +1,9 @@
+LUUM — Identidad visual v3
+
+SVG: curvas Bézier editables, sin fuentes ni imágenes incrustadas.
+PNG: fondo transparente (favicon con fondo bosque).
+PDF: vectorial RGB, revisar conversion CMYK y pruebas de impresión con proveedor.
+Paleta: Bosque #35483D, Marfil #F2EFE6, Salvia #A5AF96, Terracota #C58970, Arena #D8C6AC.
+El nombre y logotipo están pendientes de validación legal. El dibujo ha sido depurado a partir de la referencia generada anteriormente.
+
+Tipografía del logotipo: Manrope Regular, con espaciado óptico adaptado y letras convertidas a contornos. El símbolo no ha cambiado.

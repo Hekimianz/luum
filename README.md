@@ -2,7 +2,7 @@
 
 LUUM is a Mexican design studio making planters to order. This repository contains one Next.js App Router application for the Spanish storefront and administration.
 
-The current foundation includes a public prelaunch page at `/` and an owner sign-in flow at `/admin`. Catalog sales, order management and payments are future work. The studio panel previews approximate filament colors without offering inventory.
+The public homepage at `/` presents three concept studies, approximate filament colors and the studio's made-to-order process. The studies are editorial previews, outside the sellable catalog. Owner sign-in is at `/admin`. Catalog sales, order management and payments are future work.
 
 ## Run locally
 

@@ -28,5 +28,5 @@ export function HomeMain({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  return <main ref={main}>{children}</main>;
+  return <main ref={main} className="store-width @container">{children}</main>;
 }

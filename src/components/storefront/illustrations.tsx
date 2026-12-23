@@ -1,3 +1,11 @@
+export function BagIcon() {
+  return (
+    <svg aria-hidden width="22" height="24" viewBox="0 0 20 22" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round">
+      <path d="M3 6.5h14L18.5 20h-17L3 6.5ZM6 9V6a4 4 0 0 1 8 0v3" />
+    </svg>
+  );
+}
+
 export function Sprig() {
   return (
     <svg aria-hidden viewBox="0 0 58 26" className="h-6 w-auto" fill="currentColor">

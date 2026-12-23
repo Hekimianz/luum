@@ -1,51 +1,53 @@
-import Image, { getImageProps } from "next/image";
-import { BrandLogo } from "@/components/brand-logo";
+import Image from "next/image";
+import Link from "next/link";
+import { StoreFooter } from "@/components/storefront/store-footer";
 import { HomeHeader } from "@/components/storefront/home-header";
 import { HomeMain } from "@/components/storefront/home-main";
 import { Arrow, ContourLines, Sprig } from "@/components/storefront/illustrations";
-import { OrganicDot } from "@/components/storefront/organic-dot";
+import { HomeColors } from "@/components/storefront/home-colors";
 import { ShapeGallery } from "@/components/storefront/shape-gallery";
-import hero from "@/components/storefront/images/hero.webp";
-import mobile from "@/components/storefront/images/mobile.webp";
-import detail from "@/components/storefront/images/detail.webp";
+import hero from "@/components/storefront/images/hero-daylight.webp";
+import wall from "@/components/storefront/images/hero-wall.webp";
+import { StudioStudy } from "@/components/storefront/studio-study";
 import roots from "@/components/storefront/images/roots.webp";
-import { filament } from "@/features/catalog/materials";
 import symbol from "../../assets/logo-symbol.svg";
 
-const heading = "font-serif text-[clamp(2.65rem,5vw,6rem)] leading-[0.98] tracking-[-0.04em]";
+const heading = "font-serif text-[clamp(2.65rem,5cqw,6rem)] leading-[0.98] tracking-[-0.04em]";
 const label = "text-[0.68rem] font-semibold tracking-[0.18em] uppercase";
-const section = "px-[5vw] py-14 md:py-[6vw]";
+const section = "px-[5cqw] py-14 md:py-[6cqw]";
 
 function Cover() {
-  const options = {
-    alt: "Concepto de dos macetas en Arena y Raíz sobre bloques de piedra al sol",
-    sizes: "100vw",
-    loading: "eager",
-    fetchPriority: "high",
-  } as const;
-  const { props } = getImageProps({ ...options, src: hero });
-  const { props: portrait } = getImageProps({ ...options, src: mobile });
-
   return (
-    <section className="relative isolate flex min-h-[170vw] flex-col bg-sand pb-[92vw] md:min-h-[48vw] md:justify-center md:pb-0">
-      <picture className="absolute inset-0 -z-10">
-        <source media="(max-width: 47.999rem)" srcSet={portrait.srcSet} sizes={portrait.sizes} />
-        <img {...props} alt={options.alt} className="size-full object-cover object-bottom md:object-center" />
-      </picture>
-      <div className="home-intro mx-auto flex flex-col items-center pt-[9vw] text-center md:mx-0 md:items-start md:py-[4vw] md:pl-[6vw] md:text-left">
+    <section className="relative isolate flex min-h-[170cqw] flex-col overflow-hidden bg-sand pb-[92cqw] md:min-h-[46.9cqw] md:justify-center md:pb-0">
+      <div className="absolute inset-0 -z-10">
+        <div
+          aria-hidden
+          className="absolute inset-x-0 top-0 h-[62%] bg-cover bg-right-top saturate-[0.72] contrast-[0.94] md:h-full md:w-1/2 md:bg-left-bottom"
+          style={{ backgroundImage: `url("${wall.src}")` }}
+        />
+        <Image
+          src={hero}
+          alt="Concepto de dos macetas en Arena y Raíz sobre bloques de piedra al sol"
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          className="cover-photo absolute right-0 bottom-0 h-auto w-full md:h-full md:w-[56.3%] md:object-cover md:object-right"
+        />
+      </div>
+      <div className="home-intro mx-auto flex flex-col items-center pt-[9cqw] text-center md:mx-0 md:items-start md:py-[min(4cqw,4rem)] md:pl-[6cqw] md:text-left">
         <p className={`flex items-center gap-3 ${label}`}>
           <Sprig />
           Ciudad de México
         </p>
-        <h1 className="mt-[4vw] font-serif text-[16vw] leading-[0.85] font-medium tracking-[-0.058em] text-[color:color-mix(in_srgb,var(--color-forest)_65%,black)] md:-ml-[0.04em] md:mt-[2vw] md:text-[8.4vw]">
+        <h1 className="mt-[4cqw] font-serif text-[16cqw] leading-[0.85] font-medium tracking-[-0.058em] text-[color:color-mix(in_srgb,var(--color-forest)_65%,black)] md:-ml-[0.04em] md:mt-[2cqw] md:text-[min(8.4cqw,11rem)]">
           Diseño con <br /><em>raíces.</em>
         </h1>
-        <p className="mt-[5vw] max-w-[21em] text-[clamp(0.875rem,3.85vw,1.25rem)] leading-relaxed text-balance md:mt-[2vw] md:max-w-[30vw] md:text-[clamp(0.875rem,1.25vw,1.5rem)]">
+        <p className="mt-[5cqw] max-w-[21em] text-[clamp(0.875rem,3.85cqw,1.25rem)] leading-relaxed text-balance md:mt-[2cqw] md:max-w-[30cqw] md:text-[clamp(0.875rem,1.25cqw,1.5rem)]">
           Macetas de formas orgánicas, diseñadas y hechas bajo pedido en México.
         </p>
         <a
           href="#macetas"
-          className="explore-link group mt-[5vw] inline-flex min-h-12 items-center gap-7 bg-forest px-7 text-sm font-medium text-ivory motion-safe:transition-colors md:mt-[2.4vw] lg:min-h-14"
+          className="explore-link group mt-[5cqw] inline-flex min-h-12 items-center gap-7 bg-forest px-7 text-sm font-medium text-ivory motion-safe:transition-colors md:mt-[2.4cqw] lg:min-h-14"
         >
           Explorar macetas
           <span className="motion-safe:transition-transform motion-safe:group-hover:translate-y-1">
@@ -60,18 +62,8 @@ function Cover() {
 function Studio() {
   return (
     <section id="estudio" className="grid bg-forest text-ivory md:grid-cols-2">
-      <div className="relative aspect-[4/3] overflow-hidden md:aspect-auto md:min-h-[44vw]">
-        <Image
-          data-reveal="image"
-          src={detail}
-          alt="Detalle conceptual de las líneas de impresión en un relieve color Obsidiana"
-          fill
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="object-cover"
-          placeholder="blur"
-        />
-      </div>
-      <div data-reveal="rise" className={`my-auto ${section} lg:px-[7vw]`}>
+      <StudioStudy />
+      <div data-reveal="rise" className={`my-auto ${section} pt-6 md:pt-[6cqw] lg:pl-[5cqw] lg:pr-[7cqw]`}>
         <p className={`flex items-center gap-3 ${label}`}>
           <span aria-hidden className="h-px w-10 bg-sand" />
           El estudio
@@ -108,19 +100,19 @@ function Studio() {
 function BrandStory() {
   return (
     <section id="nombre" aria-labelledby="nombre-titulo" className="relative grid bg-sand/35 md:grid-cols-2">
-      <ContourLines className="right-0 w-28 md:right-1/2 md:w-[17vw]" />
-      <div className="relative aspect-[4/3] overflow-hidden md:order-last md:aspect-auto md:min-h-[44vw]">
+      <ContourLines className="right-0 w-28 md:right-1/2 md:w-[17cqw]" />
+      <div className="relative aspect-[4/3] overflow-hidden md:order-last md:aspect-auto md:min-h-[44cqw]">
         <Image
           data-reveal="image"
           src={roots}
           alt="Raíces de una higuera sobre la tierra, entre luces y sombras"
           fill
-          sizes="(min-width: 768px) 50vw, 100vw"
+          unoptimized
           className="object-cover"
           placeholder="blur"
         />
       </div>
-      <div data-reveal="rise" className={`my-auto ${section} lg:px-[7vw]`}>
+      <div data-reveal="rise" className={`my-auto ${section} lg:px-[7cqw]`}>
         <div className="flex items-center gap-4">
           <Image src={symbol} alt="" width={344} height={268} unoptimized className="h-auto w-12" />
           <span aria-hidden className="h-px w-10 bg-forest/45" />
@@ -158,44 +150,18 @@ export default function Home() {
             </p>
           </div>
           <ShapeGallery />
-        </section>
-        <section id="colores" className="mx-[5vw] border-t border-forest/25 py-14 md:grid md:grid-cols-[1fr_1.9fr] md:items-center md:gap-[5vw] md:py-[6vw]">
-          <div data-reveal="rise">
-            <h2 className={heading}>Los <em>colores</em></h2>
-            <p className="mt-5 max-w-sm leading-relaxed text-pretty">
-              Del beige cálido de la arena al negro de la obsidiana.
-              Cuatro tonos de acabado mate para jugar con la luz de tu espacio.
-            </p>
-          </div>
-          <div data-reveal="rise" className="mt-8 text-center md:mt-0">
-            <ul className="grid grid-cols-2 gap-x-[2vw] gap-y-6 sm:grid-cols-4">
-              {filament.colors.map((tone) => (
-                <li key={tone.id} className="font-serif text-2xl font-medium tracking-tight lg:text-3xl">
-                  <OrganicDot tone={tone} large />
-                  {tone.name}
-                </li>
-              ))}
-            </ul>
-            <p className="mt-7 text-xs leading-relaxed text-balance">Los tonos son aproximados y pueden variar en pantalla.</p>
+          <div data-reveal="rise" className="mt-10 text-center">
+            <Link href="/tienda" className="explore-link group inline-flex min-h-12 items-center gap-6 bg-forest px-7 text-sm font-medium text-ivory motion-safe:transition-colors">
+              Ver tienda
+              <span className="-rotate-90 motion-safe:transition-transform motion-safe:group-hover:translate-x-1"><Arrow /></span>
+            </Link>
           </div>
         </section>
+        <HomeColors />
         <Studio />
         <BrandStory />
       </HomeMain>
-      <footer className="grid grid-cols-[1fr_auto] items-center gap-6 px-[5vw] py-9 md:grid-cols-[1fr_auto_1fr] md:py-12">
-        <BrandLogo className="w-32" />
-        <p className="order-last col-span-2 flex items-center justify-between gap-2 border-t border-forest/20 pt-5 text-xs tracking-wide md:order-none md:col-span-1 md:gap-4 md:border-0 md:pt-0">
-          Ciudad de México
-          <span aria-hidden className="hidden h-px w-7 bg-forest/40 md:block" />
-          <span className="tabular-nums">19°26′ N &nbsp; 99°08′ O</span>
-        </p>
-        <a href="#inicio" className="group flex min-h-11 items-center justify-self-end gap-3 text-sm">
-          Volver arriba
-          <span className="organic-control grid size-11 rotate-180 place-items-center border border-forest/45 group-hover:bg-forest group-hover:text-ivory motion-safe:transition-colors">
-            <Arrow />
-          </span>
-        </a>
-      </footer>
+      <StoreFooter />
     </>
   );
 }

@@ -20,7 +20,7 @@ Treat confirmed decisions in this file as requirements. Where specifics are miss
 - Online sales of planters only, plus Instagram DM orders manually registered in the same administration system.
 - Collections, product catalog, product variants (size and color), product photography by color, search, filters (collection, size, color, price), and sorting.
 - Guest checkout and optional customer accounts.
-- Card and bank-transfer payments, with automated provider confirmation for online payments. Payment links and manually recorded external payments for Instagram orders.
+- Mercado Pago is the confirmed online payment provider. Card and bank-transfer payments, with automated provider confirmation for online payments. Payment links and manually recorded external payments for Instagram orders.
 - Shipping restricted to the initial service area; per-product manufacturing estimates.
 - Discount codes managed from admin.
 - Basic customer-facing order tracking and automatic transactional emails.
@@ -39,7 +39,7 @@ Do not add these features speculatively. Allow clean future extension without im
 ### Unresolved decisions
 
 - Delivery pricing, exact service-area rules and whether order pickup is offered.
-- Final payment provider and exact transfer/payment-link support. Mercado Pago is a candidate, not a confirmed integration.
+- Exact transfer and payment-link support in the chosen Mercado Pago integration.
 - Actual catalog, collection names, prices, sizes, printer profiles, production estimates, and physical validation of the ordered filament colors.
 - Personalization rules, policies and final legal copy.
 
